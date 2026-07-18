@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAIR-OBSCUR — Album de piano solo</title>
+<meta name="description" content="Clair-Obscur, album de piano solo. Musiques, vidéos, textes et partitions.">
+
+<!-- Applique le thème mémorisé avant le premier rendu, pour éviter un flash -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("co-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Polices -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Lien d'évitement : premier élément atteignable au clavier -->
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+<!-- ==================== CURSEUR / BRUIT DE FOND ==================== -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ==================== BARRE SUPÉRIEURE ==================== -->
+<div class="topbar">
+  <a href="#accueil" class="topbar__brand">Clair-Obscur</a>
+  <div class="topbar__actions">
+    <button type="button" id="themeToggle" class="icon-btn" aria-pressed="false">
+      <span class="icon-btn__icon" aria-hidden="true">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.6" y1="4.6" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.4" y2="4.6"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </span>
+      <span class="visually-hidden" id="themeToggleLabel">Activer le thème sombre</span>
+    </button>
+    <button type="button" id="menuToggle" class="icon-btn burger" aria-expanded="false" aria-controls="pianoNav">
+      <span class="burger__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden">Ouvrir le menu de navigation</span>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== NAVIGATION — CLAVIER DE PIANO (panneau vertical) ==================== -->
+<div id="navBackdrop" class="nav-backdrop" hidden></div>
+<nav id="pianoNav" class="piano-nav" aria-label="Navigation principale">
+  <div class="piano-nav__header">
+    <div class="piano-nav__label">
+      <span class="piano-nav__title">Clair-Obscur</span>
+      <span class="piano-nav__hint">touchez une note</span>
+    </div>
+    <button type="button" id="navClose" class="icon-btn">
+      <span aria-hidden="true">×</span>
+      <span class="visually-hidden">Fermer le menu</span>
+    </button>
+  </div>
+  <div class="keyboard" id="keyboard" role="list">
+    <!-- Les touches sont générées en JS (js/script.js) : voir generateKeyboard() -->
+  </div>
+</nav>
+
+<!-- ==================== ACCUEIL ==================== -->
+<header id="accueil" class="section section--hero">
+  <canvas id="brushCanvas" class="brush-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow">Album de piano solo</p>
+    <h1 class="hero-title">
+      <span class="hero-title__line" data-word="Clair">Clair</span
+      ><span class="hero-title__dash">—</span
+      ><span class="hero-title__line" data-word="Obscur">Obscur</span>
+    </h1>
+    <p class="hero-sub">Onze pièces pour piano seul, écrites entre l'ombre et la lumière.</p>
+    <div class="hero-actions">
+      <a href="#musique" class="btn btn--primary">Écouter l'album</a>
+      <a href="#textes" class="btn btn--ghost">Partitions &amp; textes</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span></span>
+    <p>défiler</p>
+  </div>
+</header>
+
+<!-- ==================== MUSIQUES ET VIDÉOS ==================== -->
+<main id="main-content" tabindex="-1">
+<section id="musique" class="section section--musique">
+  <div class="section-head">
+    <span class="section-num">Ⅰ</span>
+    <h2>Musiques &amp; Vidéos</h2>
+  </div>
+
+  <div class="presentation">
+    <p class="presentation__text">
+      <em>Clair-Obscur</em> est né d'une envie simple&nbsp;: raconter, sans un mot, ce qui se joue entre deux silences.
+      Onze pièces composées et enregistrées entre 2024 et 2026, pensées comme un seul geste — de la première
+      touche effleurée à la dernière résonance. Le piano y est traité comme une matière : parfois percussif,
+      parfois liquide, toujours nu.
+    </p>
+    <p class="presentation__text">
+      Chaque titre porte le nom d'une heure du jour, du lever au dernier des soirs. L'album se déploie ainsi
+      comme une journée entière, traversée d'un seul instrument.
+    </p>
+  </div>
+
+  <h3 class="subheading">Écouter</h3>
+  <div class="platform-grid">
+    <a class="platform-card" href="#" target="_blank" rel="noopener">
+      <span class="platform-card__name">Bandcamp</span>
+      <span class="platform-card__desc">Album complet, nom libre, format lossless</span>
+    </a>
+    <a class="platform-card" href="#" target="_blank" rel="noopener">
+      <span class="platform-card__name">Spotify</span>
+      <span class="platform-card__desc">Écoute en streaming</span>
+    </a>
+    <a class="platform-card" href="#" target="_blank" rel="noopener">
+      <span class="platform-card__name">Apple Music</span>
+      <span class="platform-card__desc">Écoute en streaming</span>
+    </a>
+    <a class="platform-card" href="#" target="_blank" rel="noopener">
+      <span class="platform-card__name">Deezer</span>
+      <span class="platform-card__desc">Écoute en streaming</span>
+    </a>
+  </div>
+
+  <h3 class="subheading">Regarder</h3>
+  <div class="video-grid">
+    <figure class="video-card">
+      <div class="video-embed">
+        <iframe title="Clair — session live" src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <figcaption>Clair — session live, prise unique</figcaption>
+    </figure>
+    <figure class="video-card">
+      <div class="video-embed">
+        <iframe title="Obscur — clip" src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <figcaption>Obscur — clip officiel</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== TEXTES ET PARTITIONS ==================== -->
+<section id="textes" class="section section--textes">
+  <div class="section-head">
+    <span class="section-num">Ⅱ</span>
+    <h2>Textes &amp; Partitions</h2>
+  </div>
+
+  <div class="textes-grid">
+    <article class="texte-card">
+      <h3>Écrire pour onze heures du jour</h3>
+      <p>
+        Note d'intention rédigée pendant l'enregistrement de l'album, sur le choix de composer une pièce
+        par heure plutôt qu'une suite de morceaux sans lien.
+      </p>
+      <a href="#" class="text-link">Lire le texte →</a>
+    </article>
+    <article class="texte-card">
+      <h3>Le piano comme seul instrument</h3>
+      <p>
+        Pourquoi enregistrer un piano seul, sans overdub ni traitement, et ce que cette contrainte a
+        changé dans la manière de composer.
+      </p>
+      <a href="#" class="text-link">Lire le texte →</a>
+    </article>
+  </div>
+
+  <h3 class="subheading">Partitions disponibles</h3>
+  <p class="partitions-intro">
+    Les partitions de l'album sont transcrites à la main, morceau par morceau, et mises à disposition
+    au fil de leur préparation. Le soutien via HelloAsso permet de financer directement la gravure et
+    la mise en page de chaque nouvelle partition.
+  </p>
+  <ul class="score-list">
+    <li class="score-item">
+      <span class="score-item__name">Clair — pour piano seul</span>
+      <span class="score-item__meta">4 pages · niveau intermédiaire</span>
+      <a href="#" target="_blank" rel="noopener" class="btn btn--small">Obtenir la partition</a>
+    </li>
+    <li class="score-item">
+      <span class="score-item__name">Obscur — pour piano seul</span>
+      <span class="score-item__meta">5 pages · niveau avancé</span>
+      <a href="#" target="_blank" rel="noopener" class="btn btn--small">Obtenir la partition</a>
+    </li>
+    <li class="score-item score-item--soon">
+      <span class="score-item__name">Recueil complet — 11 pièces</span>
+      <span class="score-item__meta">à paraître</span>
+      <span class="btn btn--small btn--disabled">Bientôt disponible</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ==================== CONTACT ET BIO ==================== -->
+<section id="contact" class="section section--contact">
+  <div class="section-head">
+    <span class="section-num">Ⅲ</span>
+    <h2>Contact &amp; Bio</h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="bio">
+      <h3>Bio</h3>
+      <p>
+        Pianiste et compositeur·rice, formé·e au conservatoire puis en autodidacte sur les musiques
+        actuelles, [Prénom Nom] développe depuis plusieurs années une écriture pour piano seul entre
+        musique de chambre, ambient et chanson sans paroles.
+      </p>
+      <p>
+        <em>Clair-Obscur</em> est le premier album solo, précédé de plusieurs collaborations et musiques
+        de scène. Un second projet, autour du piano préparé, est actuellement en écriture.
+      </p>
+
+      <h4>Projets</h4>
+      <ul class="projects-list">
+        <li>
+          <strong>Clair-Obscur</strong> — album de piano solo, sortie 2026.
+        </li>
+        <li>
+          <strong>Intérieurs</strong> — projet en écriture, piano préparé et field recordings, sortie prévue 2027.
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h3>Écrire</h3>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Nom</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <!-- piège à robots, laissé vide -->
+        <div class="field field--trap" aria-hidden="true">
+          <label for="site">Ne pas remplir</label>
+          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn--primary">Envoyer le message</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="direct-contact">
+        <p>Ou directement par e-mail&nbsp;:</p>
+        <button type="button" class="email-reveal" id="emailReveal">
+          <span id="emailText">afficher l'adresse</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> — Clair-Obscur. Œuvres déposées à la Sacem.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
